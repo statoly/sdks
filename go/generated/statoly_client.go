@@ -11,6 +11,7 @@ import (
 	i56887720f41ac882814261620b1c8459c4a992a0207af547c4453dd39fabc426 "github.com/microsoft/kiota-serialization-multipart-go"
 	i7294a22093d408fdca300f11b81a887d89c47b764af06c8b803e2323973fdb83 "github.com/microsoft/kiota-serialization-text-go"
 	idcf81e1092303273cd15c98b5e7e7fadced52177ce5762aac86d6928faa33903 "github.com/statoly/sdks/go/generated/monitors"
+	i2edf1d8d068e321a7e312c00fd9e418d2ad7d70af41982490bbd4eecc598157a "github.com/statoly/sdks/go/generated/organization"
 )
 
 // StatolyClient the main entry point of the SDK, exposes the configuration and the fluent API.
@@ -51,4 +52,10 @@ func NewStatolyClient(requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa5
 // returns a *MonitorsRequestBuilder when successful
 func (m *StatolyClient) Monitors() *idcf81e1092303273cd15c98b5e7e7fadced52177ce5762aac86d6928faa33903.MonitorsRequestBuilder {
 	return idcf81e1092303273cd15c98b5e7e7fadced52177ce5762aac86d6928faa33903.NewMonitorsRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Organization the organization property
+// returns a *OrganizationRequestBuilder when successful
+func (m *StatolyClient) Organization() *i2edf1d8d068e321a7e312c00fd9e418d2ad7d70af41982490bbd4eecc598157a.OrganizationRequestBuilder {
+	return i2edf1d8d068e321a7e312c00fd9e418d2ad7d70af41982490bbd4eecc598157a.NewOrganizationRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }

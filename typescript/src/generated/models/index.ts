@@ -72,6 +72,15 @@ export function createMonitorFromDiscriminatorValue(parseNode: ParseNode | undef
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {Organization}
+ */
+// @ts-ignore
+export function createOrganizationFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoOrganization;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {RestError}
  */
 // @ts-ignore
@@ -145,6 +154,19 @@ export function deserializeIntoMonitor(monitor: Partial<Monitor> | undefined = {
         "title": n => { monitor.title = n.getStringValue(); },
         "type": n => { monitor.type = n.getEnumValue<Monitor_type>(Monitor_typeObject); },
         "updatedAt": n => { monitor.updatedAt = n.getDateValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param Organization The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoOrganization(organization: Partial<Organization> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { organization.id = n.getGuidValue(); },
+        "name": n => { organization.name = n.getStringValue(); },
+        "slug": n => { organization.slug = n.getStringValue(); },
     }
 }
 /**
@@ -229,6 +251,20 @@ export interface Monitor extends Parsable {
 }
 export type Monitor_status = (typeof Monitor_statusObject)[keyof typeof Monitor_statusObject];
 export type Monitor_type = (typeof Monitor_typeObject)[keyof typeof Monitor_typeObject];
+export interface Organization extends Parsable {
+    /**
+     * Organization identifier
+     */
+    id?: Guid | null;
+    /**
+     * Display name
+     */
+    name?: string | null;
+    /**
+     * URL-safe identifier, unique across organizations
+     */
+    slug?: string | null;
+}
 export interface RestError extends ApiError, Parsable {
     /**
      * The code property
@@ -315,6 +351,19 @@ export function serializeMonitor(writer: SerializationWriter, monitor: Partial<M
     writer.writeStringValue("title", monitor.title);
     writer.writeEnumValue<Monitor_type>("type", monitor.type);
     writer.writeDateValue("updatedAt", monitor.updatedAt);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param Organization The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializeOrganization(writer: SerializationWriter, organization: Partial<Organization> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!organization || isSerializingDerivedType) { return; }
+    writer.writeGuidValue("id", organization.id);
+    writer.writeStringValue("name", organization.name);
+    writer.writeStringValue("slug", organization.slug);
 }
 /**
  * Serializes information the current object
