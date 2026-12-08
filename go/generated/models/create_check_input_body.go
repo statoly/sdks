@@ -8,6 +8,8 @@ import (
 )
 
 type CreateCheckInputBody struct {
+	// ID of the custom location the ping comes from, created in the console
+	location *string
 	// Optional message stored with the check
 	message *string
 	// Reported status: up (default) or down
@@ -30,6 +32,16 @@ func CreateCreateCheckInputBodyFromDiscriminatorValue(parseNode i878a80d2330e89d
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *CreateCheckInputBody) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error)
+	res["location"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLocation(val)
+		}
+		return nil
+	}
 	res["message"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -53,6 +65,12 @@ func (m *CreateCheckInputBody) GetFieldDeserializers() map[string]func(i878a80d2
 	return res
 }
 
+// GetLocation gets the location property value. ID of the custom location the ping comes from, created in the console
+// returns a *string when successful
+func (m *CreateCheckInputBody) GetLocation() *string {
+	return m.location
+}
+
 // GetMessage gets the message property value. Optional message stored with the check
 // returns a *string when successful
 func (m *CreateCheckInputBody) GetMessage() *string {
@@ -68,6 +86,12 @@ func (m *CreateCheckInputBody) GetStatus() *string {
 // Serialize serializes information the current object
 func (m *CreateCheckInputBody) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
+		err := writer.WriteStringValue("location", m.GetLocation())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err := writer.WriteStringValue("message", m.GetMessage())
 		if err != nil {
 			return err
@@ -82,6 +106,11 @@ func (m *CreateCheckInputBody) Serialize(writer i878a80d2330e89d26896388a3f487ee
 	return nil
 }
 
+// SetLocation sets the location property value. ID of the custom location the ping comes from, created in the console
+func (m *CreateCheckInputBody) SetLocation(value *string) {
+	m.location = value
+}
+
 // SetMessage sets the message property value. Optional message stored with the check
 func (m *CreateCheckInputBody) SetMessage(value *string) {
 	m.message = value
@@ -94,8 +123,10 @@ func (m *CreateCheckInputBody) SetStatus(value *string) {
 
 type CreateCheckInputBodyable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetLocation() *string
 	GetMessage() *string
 	GetStatus() *string
+	SetLocation(value *string)
 	SetMessage(value *string)
 	SetStatus(value *string)
 }

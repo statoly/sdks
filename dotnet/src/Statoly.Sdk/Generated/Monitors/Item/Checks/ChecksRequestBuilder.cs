@@ -53,7 +53,7 @@ namespace Statoly.Sdk.Generated.Monitors.Item.Checks
             await RequestAdapter.SendNoContentAsync(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Records a heartbeat ping. An empty body reports the monitor as up; pass status &quot;down&quot; to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
+        /// Records a heartbeat ping from one of the organization&apos;s custom locations. Each location has its own countdown: the monitor goes down when any location stops pinging. Status defaults to up; pass status &quot;down&quot; to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
         /// </summary>
         /// <returns>A <see cref="global::Statoly.Sdk.Generated.Models.CreateCheckOutputBody"/></returns>
         /// <param name="body">The request body</param>
@@ -94,7 +94,7 @@ namespace Statoly.Sdk.Generated.Monitors.Item.Checks
             return requestInfo;
         }
         /// <summary>
-        /// Records a heartbeat ping. An empty body reports the monitor as up; pass status &quot;down&quot; to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
+        /// Records a heartbeat ping from one of the organization&apos;s custom locations. Each location has its own countdown: the monitor goes down when any location stops pinging. Status defaults to up; pass status &quot;down&quot; to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

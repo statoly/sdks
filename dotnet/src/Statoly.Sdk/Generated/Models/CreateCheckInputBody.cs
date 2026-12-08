@@ -12,6 +12,14 @@ namespace Statoly.Sdk.Generated.Models
     public partial class CreateCheckInputBody : IParsable
     #pragma warning restore CS1591
     {
+        /// <summary>ID of the custom location the ping comes from, created in the console</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Location { get; set; }
+#nullable restore
+#else
+        public string Location { get; set; }
+#endif
         /// <summary>Optional message stored with the check</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,6 +54,7 @@ namespace Statoly.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "location", n => { Location = n.GetStringValue(); } },
                 { "message", n => { Message = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
             };
@@ -57,6 +66,7 @@ namespace Statoly.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("location", Location);
             writer.WriteStringValue("message", Message);
             writer.WriteStringValue("status", Status);
         }

@@ -7,6 +7,7 @@ using Microsoft.Kiota.Serialization.Json;
 using Microsoft.Kiota.Serialization.Multipart;
 using Microsoft.Kiota.Serialization.Text;
 using Statoly.Sdk.Generated.Monitors;
+using Statoly.Sdk.Generated.Organization;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -23,6 +24,11 @@ namespace Statoly.Sdk.Generated
         public global::Statoly.Sdk.Generated.Monitors.MonitorsRequestBuilder Monitors
         {
             get => new global::Statoly.Sdk.Generated.Monitors.MonitorsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The organization property</summary>
+        public global::Statoly.Sdk.Generated.Organization.OrganizationRequestBuilder Organization
+        {
+            get => new global::Statoly.Sdk.Generated.Organization.OrganizationRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Statoly.Sdk.Generated.StatolyApiClient"/> and sets the default values.

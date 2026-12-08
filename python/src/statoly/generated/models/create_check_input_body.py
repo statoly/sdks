@@ -6,6 +6,8 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 @dataclass
 class CreateCheckInputBody(Parsable):
+    # ID of the custom location the ping comes from, created in the console
+    location: Optional[str] = None
     # Optional message stored with the check
     message: Optional[str] = None
     # Reported status: up (default) or down
@@ -28,6 +30,7 @@ class CreateCheckInputBody(Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         fields: dict[str, Callable[[Any], None]] = {
+            "location": lambda n : setattr(self, 'location', n.get_str_value()),
             "message": lambda n : setattr(self, 'message', n.get_str_value()),
             "status": lambda n : setattr(self, 'status', n.get_str_value()),
         }
@@ -41,6 +44,7 @@ class CreateCheckInputBody(Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_str_value("location", self.location)
         writer.write_str_value("message", self.message)
         writer.write_str_value("status", self.status)
     
