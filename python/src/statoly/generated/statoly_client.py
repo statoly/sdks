@@ -16,6 +16,7 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
     from .monitors.monitors_request_builder import MonitorsRequestBuilder
+    from .organization.organization_request_builder import OrganizationRequestBuilder
 
 class StatolyClient(BaseRequestBuilder):
     """
@@ -46,5 +47,14 @@ class StatolyClient(BaseRequestBuilder):
         from .monitors.monitors_request_builder import MonitorsRequestBuilder
 
         return MonitorsRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def organization(self) -> OrganizationRequestBuilder:
+        """
+        The organization property
+        """
+        from .organization.organization_request_builder import OrganizationRequestBuilder
+
+        return OrganizationRequestBuilder(self.request_adapter, self.path_parameters)
     
 

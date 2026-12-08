@@ -61,7 +61,7 @@ func (m *ItemChecksRequestBuilder) Get(ctx context.Context, requestConfiguration
 	return nil
 }
 
-// Post records a heartbeat ping. An empty body reports the monitor as up; pass status "down" to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
+// Post records a heartbeat ping from one of the organization's custom locations. Each location has its own countdown: the monitor goes down when any location stops pinging. Status defaults to up; pass status "down" to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
 // returns a CreateCheckOutputBodyable when successful
 // returns a RestError error when the service returns a 4XX or 5XX status code
 func (m *ItemChecksRequestBuilder) Post(ctx context.Context, body i7018c50eec211462f4fc4ff5c79588b3990b7bd04b8f41893073215e034cbf8e.CreateCheckInputBodyable, requestConfiguration *ItemChecksRequestBuilderPostRequestConfiguration) (i7018c50eec211462f4fc4ff5c79588b3990b7bd04b8f41893073215e034cbf8e.CreateCheckOutputBodyable, error) {
@@ -93,7 +93,7 @@ func (m *ItemChecksRequestBuilder) ToGetRequestInformation(ctx context.Context, 
 	return requestInfo, nil
 }
 
-// ToPostRequestInformation records a heartbeat ping. An empty body reports the monitor as up; pass status "down" to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
+// ToPostRequestInformation records a heartbeat ping from one of the organization's custom locations. Each location has its own countdown: the monitor goes down when any location stops pinging. Status defaults to up; pass status "down" to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
 // returns a *RequestInformation when successful
 func (m *ItemChecksRequestBuilder) ToPostRequestInformation(ctx context.Context, body i7018c50eec211462f4fc4ff5c79588b3990b7bd04b8f41893073215e034cbf8e.CreateCheckInputBodyable, requestConfiguration *ItemChecksRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

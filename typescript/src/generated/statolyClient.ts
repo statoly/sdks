@@ -4,6 +4,8 @@
 // @ts-ignore
 import { MonitorsRequestBuilderNavigationMetadata, MonitorsRequestBuilderRequestsMetadata, type MonitorsRequestBuilder } from './monitors/index.js';
 // @ts-ignore
+import { OrganizationRequestBuilderRequestsMetadata, type OrganizationRequestBuilder } from './organization/index.js';
+// @ts-ignore
 import { apiClientProxifier, ParseNodeFactoryRegistry, SerializationWriterFactoryRegistry, type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata, type RequestAdapter } from '@microsoft/kiota-abstractions';
 // @ts-ignore
 import { FormParseNodeFactory, FormSerializationWriterFactory } from '@microsoft/kiota-serialization-form';
@@ -53,6 +55,10 @@ export interface StatolyClient extends BaseRequestBuilder<StatolyClient> {
      * The monitors property
      */
     get monitors(): MonitorsRequestBuilder;
+    /**
+     * The organization property
+     */
+    get organization(): OrganizationRequestBuilder;
 }
 /**
  * Uri template for the request builder.
@@ -65,6 +71,9 @@ export const StatolyClientNavigationMetadata: Record<Exclude<keyof StatolyClient
     monitors: {
         requestsMetadata: MonitorsRequestBuilderRequestsMetadata,
         navigationMetadata: MonitorsRequestBuilderNavigationMetadata,
+    },
+    organization: {
+        requestsMetadata: OrganizationRequestBuilderRequestsMetadata,
     },
 };
 /* tslint:enable */

@@ -16,7 +16,7 @@ export interface ChecksRequestBuilder extends BaseRequestBuilder<ChecksRequestBu
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<void>;
     /**
-     * Records a heartbeat ping. An empty body reports the monitor as up; pass status "down" to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
+     * Records a heartbeat ping from one of the organization's custom locations. Each location has its own countdown: the monitor goes down when any location stops pinging. Status defaults to up; pass status "down" to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<CreateCheckOutputBody>}
@@ -29,7 +29,7 @@ export interface ChecksRequestBuilder extends BaseRequestBuilder<ChecksRequestBu
      */
      toGetRequestInformation(requestConfiguration?: RequestConfiguration<object> | undefined) : RequestInformation;
     /**
-     * Records a heartbeat ping. An empty body reports the monitor as up; pass status "down" to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
+     * Records a heartbeat ping from one of the organization's custom locations. Each location has its own countdown: the monitor goes down when any location stops pinging. Status defaults to up; pass status "down" to report an explicit failure. Only monitors of type heartbeat accept pushed checks.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
